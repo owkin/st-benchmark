@@ -4,7 +4,7 @@
 <h1>Comprehensive benchmarking of batch integration methods for spatial transcriptomics using a large-scale cancer atlas</h1>
 </div>
 
-The code for the paper "Comprehensive benchmarking of batch integration methods for spatial transcriptomics using a large-scale cancer atlas"
+The code for the paper ["Comprehensive benchmarking of batch integration methods for spatial transcriptomics using a large-scale cancer atlas"]([url](https://www.biorxiv.org/content/10.64898/2026.01.12.699017v1))
 
 ## MOSAIC Window Data Access
 
