@@ -4,7 +4,7 @@
 <h1>Comprehensive benchmarking of batch integration methods for spatial transcriptomics using a large-scale cancer atlas</h1>
 </div>
 
-The code for the paper ["Comprehensive benchmarking of batch integration methods for spatial transcriptomics using a large-scale cancer atlas"]([url](https://www.biorxiv.org/content/10.64898/2026.01.12.699017v1))
+The code for the paper ["Comprehensive benchmarking of batch integration methods for spatial transcriptomics using a large-scale cancer atlas"](https://www.biorxiv.org/content/10.64898/2026.01.12.699017v1)
 
 ## MOSAIC Window Data Access
 
@@ -15,9 +15,9 @@ For detailed information on configuring data paths and environment variables, se
 ## Clone repo
 
 ```bash
-mkdir st_benchmark-project && cd st_benchmark-project
-git clone git@github.com:owkin/st_benchmark.git
-cd st_benchmark
+mkdir st-benchmark-project && cd st-benchmark-project
+git clone git@github.com:owkin/st-benchmark.git
+cd st-benchmark
 ```
 
 ## Set up environment and install dependencies

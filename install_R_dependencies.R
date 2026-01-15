@@ -9,7 +9,7 @@ install.packages(c("PRECAST"), dependencies = TRUE)
 
 # Install SpatialPCA from GitHub
 library(devtools)
-install_github("shangll123/SpatialPCA")
+# install_github("shangll123/SpatialPCA")
 
 # # Setup Jupyter kernel
 # if (require("IRkernel", quietly = TRUE)) {

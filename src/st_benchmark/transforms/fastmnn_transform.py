@@ -6,8 +6,9 @@ import pandas as pd
 from loguru import logger
 from st_benchmark.core import types
 from rpy2 import robjects
-from rpy2.robjects.numpy2ri import activate, deactivate
 from rpy2.robjects.packages import importr
+# Note: In rpy2 3.6+, activate/deactivate are deprecated
+# Numpy conversion is enabled by default, so we don't need to call activate/deactivate
 
 from st_benchmark.transforms.adata_transform import AdataTransform
 
@@ -115,8 +116,6 @@ class FastMNNAlignmentTransform(AdataTransform):
         list
             List of R matrices ready for fastMNN.
         """
-        activate()  # Enable numpy conversion
-
         r_matrices = []
 
         for i, adata in enumerate(adata_list):
@@ -132,7 +131,7 @@ class FastMNNAlignmentTransform(AdataTransform):
             cell_names = list(adata.obs_names)
 
             # Create R matrix with dimnames
-            deactivate()  # Disable numpy conversion for explicit R object creation
+            # In rpy2 3.6+, numpy conversion is enabled by default, so we don't need activate/deactivate
             r_matrix = robjects.r.matrix(
                 robjects.FloatVector(expr_matrix.flatten()),
                 nrow=expr_matrix.shape[0],
@@ -143,7 +142,6 @@ class FastMNNAlignmentTransform(AdataTransform):
                     robjects.StrVector(cell_names)
                 )
             )
-            activate()  # Re-enable numpy conversion
 
             r_matrices.append(r_matrix)
 
