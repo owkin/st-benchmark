@@ -1,0 +1,17 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.combat_transform.CombatAlignmentTransform
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    device: cuda
+    modality: ${modality}
+
+other_datasets: null 

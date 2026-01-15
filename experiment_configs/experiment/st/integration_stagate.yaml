@@ -1,0 +1,18 @@
+# @package _global_
+
+defaults:
+  - /default@experiment.default: default
+  - /experiment_type: all_at_once
+  - /data: mosaic_window_full
+  - /transform: st/stagate
+  - _self_
+
+# Override normalization if needed (default is raw_count in data config)
+data:
+  normalization: log_norm_count
+
+experiment:
+  experiment_name: "integration_stagate_${cohort}"
+  cohort: ${cohort}
+  modality: "visium"
+

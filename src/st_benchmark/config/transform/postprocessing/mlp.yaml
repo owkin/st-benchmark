@@ -1,0 +1,11 @@
+# @package transform.train_transform_fn
+
+prediction:
+  _target_: hydra.utils.get_class
+  path: st_benchmark.transforms.postprocessing_transforms.mlp_transform.MLPPredictorTransform
+prediction_kwargs:
+  modality: ${modality}
+  model_kwargs:
+    C: 1
+    kernel: linear
+  target: ${DATA_LABEL_KEY}

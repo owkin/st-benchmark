@@ -1,0 +1,23 @@
+# @package transform.train_transform_fn
+
+defaults:
+  - rnaseq
+
+preprocessing:
+  _target_: hydra.utils.get_class
+  path: st_benchmark.transforms.preprocessing_transforms.rnaseq_harmony_preprocessing_transform.RnaSeqHarmonyPreproTransform
+preprocessing_kwargs:
+  harmony_kwargs:
+    theta: 2.0
+    lamb: 1.0
+    sigma: 0.1
+    max_iter_harmony: 10
+    max_iter_kmeans: 20
+    nclust: null
+    tau: 0
+    block_size: 0.05
+    epsilon_harmony: 1e-4
+    epsilon_cluster: 1e-5
+    plot_convergence: false
+    verbose: true
+    random_state: 0

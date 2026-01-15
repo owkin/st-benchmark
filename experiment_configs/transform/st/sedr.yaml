@@ -1,0 +1,22 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq_harmony
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment: 
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.sedr_transform.SEDRAlignmentTransform
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    modality: ${modality}
+    device: cuda
+    n_epochs: 200
+    random_seed: 2023
+    n_pca_components: 30  # Reduced to avoid PCA error
+    k_neighbors: 12
+    mode: clustering
+    max_negative_samples: 1000  # Optimized for 4 Tesla T4 GPUs
+  other_datasets: null 

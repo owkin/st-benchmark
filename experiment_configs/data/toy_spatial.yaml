@@ -1,0 +1,70 @@
+# @package data
+# Configuration for toy spatial transcriptomics data
+
+enabled_modalities:
+  - visium
+  - metadata
+  - clinical
+  - spatial
+  - deconvolution_fractions
+
+enabled_tasks:
+  - celltype
+
+align_fn: null
+
+# Sample type configuration
+sample_type: ${batch_type}
+
+# Toy data parameters
+n_samples: 10
+n_spots_per_sample: 100
+n_genes: 500
+random_seed: 42
+
+dataset:
+  _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_spatial_expression
+  n_samples: ${data.n_samples}
+  n_spots_per_sample: ${data.n_spots_per_sample}
+  n_genes: ${data.n_genes}
+  random_seed: ${data.random_seed}
+
+labels_loading:
+  celltype:
+    _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_spatial_labels
+    n_samples: ${data.n_samples}
+    n_spots_per_sample: ${data.n_spots_per_sample}
+    random_seed: ${data.random_seed}
+
+modalities_loading:
+  visium:
+    _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_spatial_expression
+    n_samples: ${data.n_samples}
+    n_spots_per_sample: ${data.n_spots_per_sample}
+    n_genes: ${data.n_genes}
+    random_seed: ${data.random_seed}
+  
+  metadata:
+    _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_spatial_labels
+    n_samples: ${data.n_samples}
+    n_spots_per_sample: ${data.n_spots_per_sample}
+    random_seed: ${data.random_seed}
+  
+  clinical:
+    _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_clinical_data
+    n_samples: ${data.n_samples}
+    n_spots_per_sample: ${data.n_spots_per_sample}
+    random_seed: ${data.random_seed}
+
+  spatial:
+    _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_spatial_coordinates
+    n_samples: ${data.n_samples}
+    n_spots_per_sample: ${data.n_spots_per_sample}
+    random_seed: ${data.random_seed}
+
+  deconvolution_fractions:
+    _target_: st_benchmark.datasets.load_toy_spatial_data.load_toy_deconvolution_fractions
+    n_samples: ${data.n_samples}
+    n_spots_per_sample: ${data.n_spots_per_sample}
+    random_seed: ${data.random_seed}
+

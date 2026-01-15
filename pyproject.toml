@@ -1,0 +1,227 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "st-benchmark"
+version = "0.1.0"
+description = "Spatial Transcriptomics Batch Effect Correction Benchmarking - A comprehensive benchmark for evaluating batch effect removal methods"
+authors = [
+    { name = "ST-Benchmark Contributors", email = "ouardini.k@gmail.com" }
+]
+requires-python = ">=3.11,<3.12"
+readme = "README.md"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Natural Language :: English",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scipy<=1.13.1",
+    "scikit-learn>=1.3.0",
+    "torch>=2.0.0,<2.9.0",
+    "dill>=0.3.7",
+    "tqdm>=4.65.0",
+    "loguru>=0.7.0",
+    # Single-cell and spatial analysis
+    "scanpy>=1.9.8",
+    "anndata>=0.11.0",
+    "scib-metrics>=0.5.1",
+    # Integration methods
+    "bbknn>=1.6.0",
+    "scvi-tools>=1.1.2",
+    "scarches>=0.6.1",
+    "harmony-pytorch>=0.1.8,<0.2",
+    "harmonypy>=0.0.10,<0.0.11",
+    "neurocombat>=0.2.12,<0.3",
+    "spaceflow>=1.0.4,<2",
+    "torch-geometric>=2.6.1,<3",
+    "torch-sparse>=0.6.18",
+    "torch-scatter>=2.1.2",
+    # Machine learning
+    "xgboost>=3.0.0",
+    "bayesian-optimization>=1.5.0",
+    "ray[default, tune, train]>=2.9.3",
+    # Visualization
+    "matplotlib>=3.10.6",
+    "plotly>=5.21.0",
+    "pymde>=0.1.18",
+    "umap-learn>=0.5.7,<0.6",
+    # Configuration and experiment management
+    "hydra-core>=1.3.2,<2",
+    "ml-collections>=0.1.1",
+    # Other utilities
+    "setuptools>=70.0.0",
+    "zarr",
+    "rpy2<=3.5.2",
+    "numba==0.61.2",
+    "jax[cuda12]>=0.4.28",
+    "pot>=0.9.6.post1",
+    # Notebooks
+    "notebook",
+    "nbconvert",
+    "cloudpathlib",
+    "ipdb>=0.13.13",
+    "mlflow>=3.5.1",
+    "spatialdata-io>=0.4.0",
+    "requests>=2.32.5",
+    "htsget>=0.2.6",
+    "hatchling>=1.27.0",
+    "editables>=0.5",
+    "pyega3>=3.4.1",
+    "pytorch-revgrad>=0.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/st-benchmark"
+Repository = "https://github.com/yourusername/st-benchmark"
+Documentation = "https://yourusername.github.io/st-benchmark"
+
+[dependency-groups]
+external-repos = [
+    "spiral",
+    "stagate-pyg",
+    "sedr",
+]
+
+docs = [
+    "sphinx>=7.0.0",
+    "sphinx-gallery",
+    "Jinja2",
+    "doc8",
+    "recommonmark",
+    "m2r",
+    "mistune",
+    "nbsphinx",
+    "pandoc",
+    "docutils",
+    "pydocstyle",
+    "sphinxcontrib-fulltoc",
+    "sphinx-autodoc-typehints",
+    "sphinx-paramlinks",
+    "pydata_sphinx_theme",
+    "sphinxcontrib-mermaid",
+    "watchdog>=2.1.8",
+    "sphinx-tabs>=3.4.1",
+]
+linting = [
+    "docformatter[tomli]",
+    "mypy>=1.4",
+    "pyright>=1.1.0",
+    "pre-commit>=2.20.0",
+    "ruff>=0.1.2",
+    "pandas-stubs",
+    "types-docutils",
+    "types-python-dateutil",
+    "types-setuptools",
+    "types-Jinja2",
+    "types-MarkupSafe",
+    "types-PyYAML",
+    "typing_extensions",
+]
+testing = [
+    "pytest",
+    "coverage",
+    "pytest-cov",
+    "pytest-sphinx",
+    "pytest-runner",
+    "pytest-profiling",
+]
+
+[tool.uv]
+default-groups = [
+    "docs",
+    "linting",
+    "testing",
+]
+
+[tool.uv.sources]
+# External repos that need to be cloned and installed separately
+spiral = { path = "../repos/SPIRAL", editable = true }
+stagate-pyg = { path = "../repos/STAGATE_pyG", editable = true }
+sedr = { path = "../repos/SEDR", editable = true }
+# PyTorch geometric dependencies
+pytorch-revgrad = { git = "https://github.com/janfreyberg/pytorch-revgrad.git" }
+torch-sparse = { url = "https://data.pyg.org/whl/torch-2.8.0+cu128/torch_sparse-0.6.18+pt28cu128-cp311-cp311-linux_x86_64.whl" }
+torch-scatter = { url = "https://data.pyg.org/whl/torch-2.8.0+cu128/torch_scatter-2.1.2+pt28cu128-cp311-cp311-linux_x86_64.whl" }
+
+[tool.uv.extra-build-dependencies]
+torch-scatter = ["torch", "numpy"]
+torch-sparse = ["torch", "numpy"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/st_benchmark"]
+
+[tool.hatch.build.targets.wheel]
+include = ["src/st_benchmark"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/st_benchmark" = "st_benchmark"
+
+[tool.ruff]
+exclude = [
+  ".git",
+  ".github",
+  ".dvc",
+  "__pycache__",
+  ".venv",
+  ".mypy_cache",
+   ".ruff_cache",
+  ".pytest_cache",
+  "conf.py",
+]
+lint.ignore = [
+  "B008",  # do not perform function calls in argument defaults
+  "C901",  # too complex
+  "D105",  # undocumented magic method
+  "E501",  # line too long, handled by black
+  "E731",  # lambda-assignment
+  "PLR0904", # too many public methods
+  "PLR0913", # too many arguments
+  "PLR2004", # magic value comparison
+  "B019", # use of cache methods
+  "B009", # getattr with constant value
+  "N812", # lowercase imported as non constant
+  "PLW2901", # loop variable overwritten by assignment
+  "PT011", # broad pytest errors
+]
+lint.select = [
+  "D",   # pydocstyle
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "N",   # pep8-naming conventions
+  "C",   # flake8-comprehensions
+  "B",   # flake8-bugbear
+  "PL",  # pylint
+  "PT",  # flake8-pytest-style
+  "C90", # mccabe included in flake8
+  "ASYNC", # flake8-async
+]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+known-first-party = ["st_benchmark"]
+lines-after-imports = 2
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["X_train", "X_val", "X", "X_batch"]
+
+[tool.docformatter]
+recursive = true
+wrap-summaries = 88
+wrap-descriptions = 87
+

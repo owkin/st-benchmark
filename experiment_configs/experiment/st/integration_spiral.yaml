@@ -1,0 +1,19 @@
+# @package _global_
+
+defaults:
+  - /default@experiment.default: default
+  - /experiment_type: all_at_once
+  - /data: mosaic_window_full
+  - /transform: st/spiral
+  - _self_
+
+# Override normalization if needed (default is raw_count in data config)
+data:
+  normalization: norm_count
+
+experiment:
+  experiment_name: "integration_spiral_${cohort}"
+  cohort: ${cohort}
+  modality: "visium"
+
+

@@ -1,0 +1,109 @@
+# @package data
+# Configuration for MOSAIC Window Visium data - DEVELOPMENT MODE
+# This config uses a small subset of spots for faster iteration during development
+
+enabled_modalities:
+  - visium
+  - metadata
+  - spatial
+  - deconvolution_fractions
+
+enabled_tasks:
+  - celltype
+
+align_fn: null
+
+# Sample type - use patient_spaceranger for Space Ranger EGA data
+sample_type: patient_spaceranger
+
+# Cohort/indication to load
+cohort: ${cohort}  # Will be set by experiment config (e.g., "Mesothelioma")
+
+# Development mode parameters
+filter_umi: true
+dev: true  # Enable dev mode - samples only n_spots per sample
+n_spots: 50  # Number of spots to sample per sample in dev mode (matches old mosaic_dev.yaml)
+random_seed: 42
+disambiguate_cancer_types: false
+version: 3
+
+# Normalization method: raw_count, norm_count, or log_norm_count
+normalization: raw_count  # Default, can be overridden
+
+# Main dataset loading
+dataset:
+  _target_: st_benchmark.datasets.visium_dataset.VisiumDataset
+  cohort: ${data.cohort}
+  normalization: ${data.normalization}
+  filter_umi: ${data.filter_umi}
+  sample_type: ${data.sample_type}
+  dev: ${data.dev}
+  n_spots: ${data.n_spots}
+  random_seed: ${data.random_seed}
+  disambiguate_cancer_types: ${data.disambiguate_cancer_types}
+  version: ${data.version}
+
+# Labels loading
+labels_loading:
+  celltype:
+    _target_: st_benchmark.datasets.visium_dataset.get_labels_from_cohort
+    cohort: ${data.cohort}
+    sample_type: ${data.sample_type}
+    normalization: ${data.normalization}
+    filter_umi: ${data.filter_umi}
+    dev: ${data.dev}
+    n_spots: ${data.n_spots}
+    random_seed: ${data.random_seed}
+    disambiguate_cancer_types: ${data.disambiguate_cancer_types}
+    version: ${data.version}
+
+# Modalities loading
+modalities_loading:
+  visium:
+    _target_: st_benchmark.datasets.visium_dataset.get_features_from_cohort
+    cohort: ${data.cohort}
+    sample_type: ${data.sample_type}
+    normalization: ${data.normalization}
+    filter_umi: ${data.filter_umi}
+    dev: ${data.dev}
+    n_spots: ${data.n_spots}
+    random_seed: ${data.random_seed}
+    disambiguate_cancer_types: ${data.disambiguate_cancer_types}
+    version: ${data.version}
+  
+  metadata:
+    _target_: st_benchmark.datasets.visium_dataset.get_labels_from_cohort
+    cohort: ${data.cohort}
+    sample_type: ${data.sample_type}
+    normalization: ${data.normalization}
+    filter_umi: ${data.filter_umi}
+    dev: ${data.dev}
+    n_spots: ${data.n_spots}
+    random_seed: ${data.random_seed}
+    disambiguate_cancer_types: ${data.disambiguate_cancer_types}
+    version: ${data.version}
+
+  spatial:
+    _target_: st_benchmark.datasets.visium_dataset.get_spatial_from_cohort
+    cohort: ${data.cohort}
+    sample_type: ${data.sample_type}
+    normalization: ${data.normalization}
+    filter_umi: ${data.filter_umi}
+    dev: ${data.dev}
+    n_spots: ${data.n_spots}
+    random_seed: ${data.random_seed}
+    disambiguate_cancer_types: ${data.disambiguate_cancer_types}
+    version: ${data.version}
+
+  deconvolution_fractions:
+    _target_: st_benchmark.datasets.visium_dataset.get_deconvolution_fractions_from_cohort
+    cohort: ${data.cohort}
+    sample_type: ${data.sample_type}
+    normalization: ${data.normalization}
+    filter_umi: ${data.filter_umi}
+    dev: ${data.dev}
+    n_spots: ${data.n_spots}
+    random_seed: ${data.random_seed}
+    disambiguate_cancer_types: ${data.disambiguate_cancer_types}
+    version: ${data.version}
+

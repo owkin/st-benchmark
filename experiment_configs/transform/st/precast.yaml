@@ -1,0 +1,25 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment: 
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.precast_transform.PRECASTTransform
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    modality: ${modality}
+    device: cuda
+    max_epochs: 30
+    num_workers: 31
+    gene_number: 2000
+    selectGenesMethod: "HVGs"
+    # num_cores: null  # Auto-detect CPU cores for PRECAST algorithm
+    # num_cores_sparkx: null  # Auto-detect CPU cores for SPARK-X gene selection
+    model_kwargs:
+      Sigma_equal: True
+      verbose: True
+  other_datasets: null 

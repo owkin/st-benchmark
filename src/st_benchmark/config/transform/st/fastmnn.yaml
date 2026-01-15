@@ -1,0 +1,28 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.fastmnn_transform.FastMNNAlignmentTransform
+  alignment_kwargs:
+    DATA_BATCH_KEY: ${DATA_BATCH_KEY}
+    DATA_LABEL_KEY: ${DATA_LABEL_KEY}
+    k: 20
+    prop_k: null
+    cos_norm: true
+    ndist: 3
+    d: 50
+    deferred: true
+    auto_merge: false
+    min_batch_skip: 0
+    subset_row: null
+    correct_all: false
+    assay_type: "logcounts"
+    verbose: true
+    modality: ${modality}
+
+other_datasets: null

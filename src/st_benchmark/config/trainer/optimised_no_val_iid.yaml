@@ -1,0 +1,19 @@
+# @package trainer
+
+# The contents of this file will be placed under the 'trainer' key.
+
+# The _target_ and _partial_ keys tell Hydra how to instantiate the object.
+_target_: st_benchmark.trainer.optimised_trainer_no_val.OptimisedTrainerNoVal
+_partial_: True
+
+compute_metrics: True
+distance_metric: "euclidean"
+save_aligned_space: False
+plot_alignment: True
+base_output_dir: ${base_output_dir}
+base_experiment_name: ${experiment_name}
+run_ray: False
+compute_metrics_total: True
+split_for_prediction_type: "iid"
+modality: ${modality} 
+data_batch_key: ${DATA_BATCH_KEY}

@@ -1,0 +1,31 @@
+# @package transform
+
+defaults:
+  - postprocessing: deconv
+
+train_transform_fn:
+  preprocessing:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.preprocessing_transforms.rnaseqpreprocessing_transform.RnaSeqPreproTransform
+  preprocessing_kwargs:
+    max_genes: 3000
+    scaling_method: identity
+    filtering_method: variance
+    dataset_origin:
+      - metadata
+      - ${DATA_BATCH_KEY}
+    protein_coding_only: false
+    ranking_method: normal
+    preprocessing_kwargs:
+      min_genes_per_pathway: 5
+    path_ontology_information: data/gene_ontology_C5_msigdb.gmt  # Can be overridden via GENE_ONTOLOGY_PATH env var or in config
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.bbknn_transform.BBKNNAlignmentTransform
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    neighbors_within_batch: 3
+    n_pcs: 50
+    modality: ${modality}
+
+other_datasets: null 

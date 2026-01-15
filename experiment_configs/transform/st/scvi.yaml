@@ -1,0 +1,26 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment: 
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.scvi_transform.SCVIAlignmentTransform
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    modality: ${modality}
+    device: cuda
+    max_epochs: 200
+    num_workers: 31
+    model_kwargs:
+      n_layers: 1
+      n_latent: 10
+      gene_likelihood: nb
+      dropout_rate: 0.3
+      dispersion: gene
+      log_variational: True
+  other_datasets: null
+    

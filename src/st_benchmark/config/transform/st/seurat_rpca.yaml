@@ -1,0 +1,51 @@
+# @package transform
+
+defaults:
+  - postprocessing: deconv
+
+train_transform_fn:
+  preprocessing:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.preprocessing_transforms.rnaseqpreprocessing_transform.RnaSeqPreproTransform
+  preprocessing_kwargs:
+    max_genes: 3000
+    scaling_method: identity
+    filtering_method: variance
+    dataset_origin:
+      - metadata
+      - ${DATA_BATCH_KEY}
+    protein_coding_only: false
+    ranking_method: normal
+    preprocessing_kwargs:
+      min_genes_per_pathway: 5
+    path_ontology_information: data/gene_ontology_C5_msigdb.gmt  # Can be overridden via GENE_ONTOLOGY_PATH env var or in config
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.seurat_rpca_transform.SeuratRPCATransform
+  alignment_kwargs:
+    device: cuda
+    max_epochs: 10
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    modality: ${modality}
+    n_features: 2000
+    selection_method: "vst"
+    k_anchor: 5
+    model_kwargs: null
+    num_workers: 31
+  prediction:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.postprocessing_transforms.deconvolution_regression_transform.DeconvolutionRegressionTransform
+  prediction_kwargs:
+    DATA_LABEL_KEY: deconvolution_fractions
+    aligned_modality: null
+    modality: ${modality}
+    model_kwargs:
+      batch_size: 64
+      early_stopping: true
+      early_stopping_patience: 5
+      lr: 0.001
+      max_epochs: 10
+      train_size: 0.7
+    target: dominantcelltype
+other_datasets: null

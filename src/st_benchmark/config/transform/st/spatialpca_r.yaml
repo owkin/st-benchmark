@@ -1,0 +1,26 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment: 
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.spatialpca_transform_r.SpatialPCATransformR
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    modality: ${modality}
+    device: cuda
+    max_epochs: 10
+    gene_number: 3000
+    sparkversion: spark
+    numCores_spark: null  # Auto-detect from environment
+    kerneltype: gaussian
+    bandwidthtype: SJ
+    SpatialPCnum: 20
+    min_spots: 20
+    min_features: 20
+    r_script_path: st_benchmark/src/st_benchmark/models/spatialpca.R
+  other_datasets: null

@@ -1,0 +1,13 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.CCLS_align_transform.pca_transform.PCATransform
+  alignment_kwargs:
+    n_components: 50
+    modality: ${modality}

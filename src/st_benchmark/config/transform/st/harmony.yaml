@@ -1,0 +1,16 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.CCLS_align_transform.harmony_transform.HarmonyTransform
+  alignment_kwargs:
+    embedding_kwargs:
+      n_components: 50
+    modality: ${modality}
+    DATA_BATCH_KEY: ${DATA_BATCH_KEY}
+    DATA_LABEL_KEY: ${DATA_LABEL_KEY}

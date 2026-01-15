@@ -1,0 +1,19 @@
+# @package _global_
+# calls identity split for integration but uses iid trainer config for iid splits on downstream tasks
+defaults:
+  - _self_
+  - /trainer: optimised_no_val_iid
+
+experiment:
+  seed: 12345
+  data_split_method:
+    _target_: st_benchmark.datasets.data_utils.alignment_split.identity_split
+    n_splits: 1
+    n_repeats: 1
+
+transform:
+  train_transform_fn:
+    _target_: st_benchmark.transforms.transform_pipeline_no_val.train_pipeline_transforms
+    _partial_: true
+    do_prediction: true
+    do_preprocessing: true

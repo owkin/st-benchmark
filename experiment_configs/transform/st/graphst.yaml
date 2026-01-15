@@ -1,0 +1,41 @@
+# @package transform
+
+defaults:
+  - postprocessing: deconv
+
+train_transform_fn:
+  preprocessing:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.preprocessing_transforms.rnaseqpreprocessing_transform.RnaSeqPreproTransform
+  preprocessing_kwargs:
+    max_genes: 3000
+    scaling_method: identity
+    filtering_method: variance
+    dataset_origin:
+      - metadata
+      - ${DATA_BATCH_KEY}
+    protein_coding_only: false
+    ranking_method: normal
+    preprocessing_kwargs:
+      min_genes_per_pathway: 5
+    path_ontology_information: /home/owkin/project/data/gene_ontology_C5_msigdb.gmt
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.graphst_transform.GraphSTAlignmentTransform
+  alignment_kwargs:
+    device: cuda
+    learning_rate: 0.001
+    # epochs: 600
+    epochs: 10
+    dim_output: 64
+    random_seed: 41
+    alpha: 10
+    beta: 1
+    theta: 0.1
+    lamda1: 10
+    lamda2: 1
+    deconvolution: false
+    datatype: '10X'
+    modality: ${modality}
+
+other_datasets: null 

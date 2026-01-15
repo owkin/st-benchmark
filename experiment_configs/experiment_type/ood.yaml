@@ -1,0 +1,26 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - /trainer: optimised
+
+experiment:
+  seed: 12345
+  data_split_method:  
+    _target_: st_benchmark.datasets.data_utils.alignment_split.stratified_cross_val_split
+    _partial_: True
+    n_splits: 5
+    n_repeats: 1
+    stratify_on: null
+    group_on: ${DATA_BATCH_KEY}
+    seed: ${experiment.seed}
+  save_transform: False
+  save_trainer: False
+  postprocessing_fn: null 
+
+transform:
+  train_transform_fn:
+    _target_: st_benchmark.transforms.transform_pipeline.train_pipeline_transforms
+    _partial_: true
+    do_prediction: true
+    do_preprocessing: true

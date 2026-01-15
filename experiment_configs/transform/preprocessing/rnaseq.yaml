@@ -1,0 +1,10 @@
+# @package transform.train_transform_fn
+  
+  preprocessing: 
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.preprocessing_transforms.rnaseqpreprocessing_transform.RnaSeqPreproTransform
+  preprocessing_kwargs:
+    max_genes: 3000
+    scaling_method: identity
+    filtering_method: seuratv3
+    dataset_origin:

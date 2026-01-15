@@ -1,0 +1,17 @@
+# @package transform.train_transform_fn
+
+prediction:
+  _target_: hydra.utils.get_class
+  path: st_benchmark.transforms.postprocessing_transforms.deconvolution_regression_transform.DeconvolutionRegressionTransform
+prediction_kwargs:
+  modality: ${modality}
+  aligned_modality: null
+  model_kwargs:
+    max_epochs: 10
+    batch_size: 64
+    lr: 0.001
+    train_size: 0.7
+    early_stopping: true
+    early_stopping_patience: 5
+  target: ${DATA_LABEL_KEY}
+  DATA_LABEL_KEY: "deconvolution_fractions"

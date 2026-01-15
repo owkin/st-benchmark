@@ -1,0 +1,13 @@
+# These keys will be merged into the 'experiment' package.
+# @package experiment
+
+# Base output directory - defaults to relative path, can be overridden via environment
+# variable BASE_OUTPUT_DIR or in experiment configs
+base_output_dir: "outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}"
+
+env:
+  OMP_NUM_THREADS: 4
+  MKL_NUM_THREADS: 4
+  OPENBLAS_NUM_THREADS: 4
+  BLIS_NUM_THREADS: 4
+  XLA_PYTHON_CLIENT_PREALLOCATE: False 

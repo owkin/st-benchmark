@@ -1,0 +1,21 @@
+# @package transform
+
+defaults:
+  - preprocessing: rnaseq_harmony
+  - postprocessing: deconv
+
+train_transform_fn:
+  alignment:
+    _target_: hydra.utils.get_class
+    path: st_benchmark.transforms.stagate_transform.STAGATEAlignmentTransform
+  alignment_kwargs:
+    batch_key: ${DATA_BATCH_KEY}
+    label_key: ${DATA_LABEL_KEY}
+    device: cuda
+    n_epochs: 1000
+    hidden_dims: [512, 30]
+    random_seed: 0
+    modality: ${modality}
+    k_cutoff: 10
+    spatial_model: 'KNN'
+other_datasets: null 
