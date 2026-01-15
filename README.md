@@ -103,7 +103,7 @@ Experiments are run through the `hydra` framework.
 Make sure to `conda activate st-benchmark` and then `source ./.venv/bin/activate` before running your experiments.
 An experiment call then looks like
 ```bash
-uv run python run.py experiment=st/integration_precast batch_type=patient experiment_type=no_val_iid data=toy
+uv run python run.py experiment=st/integration_pca cohort=Bladder experiment_type=all_at_once batch_type=patient data=mosaic_window_dev
 ```
 
 Experiment configs live in the `experiment_configs` folder as `.yaml` files. Experiments are highly configurable and can be specified through the command line.
