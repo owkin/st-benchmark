@@ -59,11 +59,33 @@ install-miniforge: ## Install Miniforge if not present
 		else \
 			echo "Skipping cleanup of ~/.local/conda"; \
 		fi; \
+		if [ -d "$(MINIFORGE_DIR)" ]; then \
+			echo "Removing incomplete Miniforge installation at $(MINIFORGE_DIR)..."; \
+			rm -rf $(MINIFORGE_DIR); \
+		fi; \
 		echo "Installing Miniforge..."; \
 		cd /tmp && \
-		wget -q https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh && \
-		bash Miniforge3-Linux-x86_64.sh -b -p $(MINIFORGE_DIR) && \
-		rm Miniforge3-Linux-x86_64.sh && \
+		OS=$$(uname -s | tr '[:upper:]' '[:lower:]') && \
+		ARCH=$$(uname -m) && \
+		if [ "$$ARCH" = "x86_64" ]; then \
+			ARCH="x86_64"; \
+		elif [ "$$ARCH" = "arm64" ] || [ "$$ARCH" = "aarch64" ]; then \
+			if [ "$$OS" = "darwin" ]; then \
+				ARCH="arm64"; \
+			else \
+				ARCH="aarch64"; \
+			fi; \
+		fi && \
+		if [ "$$OS" = "darwin" ]; then \
+			OS_NAME="MacOSX"; \
+		else \
+			OS_NAME="Linux"; \
+		fi && \
+		INSTALLER="Miniforge3-$$OS_NAME-$$ARCH.sh" && \
+		echo "Downloading $$INSTALLER..." && \
+		wget -q https://github.com/conda-forge/miniforge/releases/latest/download/$$INSTALLER && \
+		bash $$INSTALLER -b -p $(MINIFORGE_DIR) && \
+		rm $$INSTALLER && \
 		$(MINIFORGE_DIR)/bin/conda init zsh && \
 		source $(MINIFORGE_DIR)/etc/profile.d/conda.sh && \
 		echo "Miniforge installed successfully"; \
