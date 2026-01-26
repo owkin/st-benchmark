@@ -100,7 +100,8 @@ set-library-path:
 setup-environment: install-miniforge mamba set-library-path
 	@echo "Environment variables added to ~/.zshrc. Run 'source ~/.zshrc' or restart your shell to use them."
 
-install-R: setup-environment ## Install system dependencies (conda + R packages)
+install-R: ## Install system dependencies (conda + R packages)
+	mamba install -y -c conda-forge r-base>=4.3; \
 	bash install_dependencies.sh
 
 install-all: install-uv install-python install-R ## Install UV along with all package and development dependencies

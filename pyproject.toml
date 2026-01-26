@@ -60,6 +60,7 @@ dependencies = [
     "zarr",
     "rpy2>=3.5.2,<3.7",
     "numba==0.61.2",
+    "jax>=0.4.28",
     # "jax[cuda12]>=0.4.28",
     "pot>=0.9.6.post1",
     # Notebooks
