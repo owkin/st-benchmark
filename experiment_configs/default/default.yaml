@@ -1,7 +1,7 @@
 # These keys will be merged into the 'experiment' package.
 # @package experiment
 
-base_output_dir: "/home/owkin/st-benchmark-project/st-benchmark/outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}"
+base_output_dir: "outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}"
 
 env:
   OMP_NUM_THREADS: 4

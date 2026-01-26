@@ -60,7 +60,7 @@ dependencies = [
     "zarr",
     "rpy2>=3.5.2,<3.7",
     "numba==0.61.2",
-    "jax[cuda12]>=0.4.28",
+    # "jax[cuda12]>=0.4.28",
     "pot>=0.9.6.post1",
     # Notebooks
     "notebook",
@@ -146,8 +146,8 @@ stagate-pyg = { path = "../repos/STAGATE_pyG", editable = true }
 sedr = { path = "../repos/SEDR", editable = true }
 # PyTorch geometric dependencies
 pytorch-revgrad = { git = "https://github.com/janfreyberg/pytorch-revgrad.git" }
-torch-sparse = { url = "https://data.pyg.org/whl/torch-2.8.0+cu128/torch_sparse-0.6.18+pt28cu128-cp311-cp311-linux_x86_64.whl" }
-torch-scatter = { url = "https://data.pyg.org/whl/torch-2.8.0+cu128/torch_scatter-2.1.2+pt28cu128-cp311-cp311-linux_x86_64.whl" }
+# torch-sparse = { url = "https://data.pyg.org/whl/torch-2.8.0+cu128/torch_sparse-0.6.18+pt28cu128-cp311-cp311-linux_x86_64.whl" }
+# torch-scatter = { url = "https://data.pyg.org/whl/torch-2.8.0+cu128/torch_scatter-2.1.2+pt28cu128-cp311-cp311-linux_x86_64.whl" }
 
 [tool.uv.extra-build-dependencies]
 torch-scatter = ["torch", "numpy"]

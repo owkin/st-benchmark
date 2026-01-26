@@ -20,11 +20,11 @@ base_output_dir: ${experiment.default.base_output_dir}
 
 hydra:
   sweep:
-    dir: /home/owkin/st-benchmark/outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
     subdir: ${experiment.experiment_name}
 
 work_dir: . 
 
 DATA_BATCH_KEY: "sample_id"
 DATA_LABEL_KEY: "dominantcelltype"
-RESULT_RAY_DIR: "/home/owkin/st-benchmark/outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}/RAY"
+RESULT_RAY_DIR: "outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}/RAY"
